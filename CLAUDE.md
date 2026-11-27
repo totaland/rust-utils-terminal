@@ -26,6 +26,12 @@ cargo run -- --mode functions --filter git
 cargo run -- --filter "ssh" --source .zshrc
 cargo run -- --mode packages --package typescript --min-version 4.0.0 --path ./src
 
+# File organization commands
+cargo run -- --mode organize --path ~/Downloads --dry-run
+cargo run -- --mode organize --path ~/Downloads
+cargo run -- --mode organize --path ~/Downloads --interactive
+cargo run -- --mode organize --path ~/Downloads --verbose
+
 # Bookmark commands
 cargo run -- --mode bookmarks --subcommand stats
 cargo run -- --mode bookmarks --subcommand duplicates
@@ -73,7 +79,7 @@ cargo clippy
 - Functions mode: Parses shell functions from config files with documentation extraction
 - Packages mode: Finds package versions greater than a specified threshold in various package files
 - Clean mode: Removes node_modules directories recursively with interactive selection
-- Organize mode: Organizes files in non-development folders by file type
+- Organize mode: Organizes top-level files in non-development folders into category subfolders by file type (skips hidden files and skips folders that look like projects)
 - Bookmarks mode: Analyzes and organizes Chrome bookmarks with smart categorization
 
 **Chrome Bookmarks Features**:
